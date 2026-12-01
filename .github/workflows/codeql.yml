@@ -67,7 +67,7 @@ jobs:
             --candidate-revision "$CANDIDATE_REVISION"
           jq -e '.differential_fixture_validation == true and .case_count == 24 and .stock_bundle_unchanged == true' \
             "$RUNNER_TEMP/compiler-validation/summary/verdict.json"
-      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: init
         with:
           languages: swift
@@ -110,7 +110,7 @@ jobs:
           grep -q 'CompileMetalFile ' "$RUNNER_TEMP/initialized-codeql/application-build.log"
           grep -q 'MetalLink ' "$RUNNER_TEMP/initialized-codeql/application-build.log"
           test -s "$RUNNER_TEMP/codeql-build/Build/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/Resources/default.metallib"
-      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           upload: never
           upload-database: false
@@ -198,11 +198,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: none
-      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           upload: never
           upload-database: false
@@ -231,7 +231,7 @@ jobs:
           name: codeql-swift
           path: sarif
       - name: Upload analysis to code scanning
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sarif
           category: /language:swift
@@ -256,7 +256,7 @@ jobs:
           name: codeql-${{ matrix.language }}
           path: sarif
       - name: Upload analysis to code scanning
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sarif
           category: /language:${{ matrix.language }}
