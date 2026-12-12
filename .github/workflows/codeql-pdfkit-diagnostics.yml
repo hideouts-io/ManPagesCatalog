@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: probe-init
         with:
           languages: swift
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: isolation-setup
         with:
           languages: swift
@@ -115,7 +115,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: macro-setup
         with:
           languages: swift
@@ -159,7 +159,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: stack-setup
         with:
           languages: swift
@@ -230,7 +230,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: quartz-setup
         with:
           languages: swift
@@ -280,12 +280,12 @@ jobs:
             https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.25.5/codeql-bundle-osx64.tar.gz \
             -o "$RUNNER_TEMP/codeql-2.25.5.tar.gz"
           printf 'c365f6c41145b97150c32026f72df1d02060b15c560588785e764eec10be945e  %s\n' "$RUNNER_TEMP/codeql-2.25.5.tar.gz" | shasum -a 256 -c -
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: matching-extractor
         with:
           languages: swift
           tools: ${{ runner.temp }}/codeql-2.25.5.tar.gz
-      - uses: github/codeql-action/setup-codeql@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/setup-codeql@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         id: current-analysis
         with:
           languages: swift
